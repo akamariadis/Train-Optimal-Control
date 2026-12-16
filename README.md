@@ -1,8 +1,6 @@
 # Optimal Control of an Electric Train
 
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2026b%2B-0076A8?logo=mathworks&logoColor=white)](https://www.mathworks.com/)
-[![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX%20%2F%20LuaLaTeX-008080?logo=latex&logoColor=white)](https://www.latex-project.org/)
-[![Course](https://img.shields.io/badge/NTUA%20ECE-Advanced%20Control%20Systems-1B365D)]()
 
 This repository features the assignment of the course **"Advanced Automatic Control Systems Techniques"**, taken during the 7th semester at the School of Electrical and Computer Engineering of the National Technical University of Athens (NTUA). It belongs to Flow S (Signals, Automatic Control and Robotics).
 
