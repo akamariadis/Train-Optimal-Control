@@ -4,9 +4,9 @@
 [![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX%20%2F%20LuaLaTeX-008080?logo=latex&logoColor=white)](https://www.latex-project.org/)
 [![Course](https://img.shields.io/badge/NTUA%20ECE-Advanced%20Control%20Systems-1B365D)]()
 
-Course assignment for **"Advanced Techniques in Automatic Control Systems"** at the School of Electrical and Computer Engineering (ECE), National Technical University of Athens (NTUA) — Signals, Control, and Robotics Division.
+This repository features the assignment of the course **"Advanced Automatic Control Systems Techniques"**, taken during the 7th semester at the School of Electrical and Computer Engineering of the National Technical University of Athens (NTUA). It belongs to Flow S (Signals, Automatic Control and Robotics).
 
-This project covers the theoretical design, numerical solution, and comparative evaluation of **open-loop and closed-loop optimal control** techniques for a nonlinear model of an electric train with **regenerative braking** capability and input saturation constraints.
+This project covers the theoretical design, numerical solution, simulation and comparative evaluation of **open - loop and closed - loop optimal control** techniques for a nonlinear model of an electric train with regenerative braking capability and input saturation constraints.
 
 ---
 
