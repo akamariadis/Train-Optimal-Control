@@ -14,7 +14,6 @@ This project covers the theoretical design, numerical solution, simulation and c
 - [Part I: Preparation (Questions 1 to 3)](#part-i-preparation-questions-13)
 - [Part II: Optimal Control of an Electric Train (Questions 4 to 9)](#part-ii-optimal-control-of-an-electric-train-questions-49)
 - [Key Results](#key-results)
-- [Repository Structure](#repository-structure)
 
 ---
 
@@ -95,31 +94,3 @@ $$J = c_1\bigl(x_1(T) - x_{1f}\bigr)^2 + c_2 x_2^2(T) + \int_0^T \bigl(k_4 x_2 u
 * Under the larger disturbance $[-0.5,\, 0.4]$, the `LQR` aggressively accelerates with a speed overshoot ($x_2 \approx 1.25$) to track back onto the original nominal trajectory, whereas `DP` globally re-optimizes the path with a smooth, flat cruising speed ($x_2 \approx 1.11$) and no overshoot, progressively narrowing the cost gap as the disturbance grows.
 
 ---
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── matlab/
-│   ├── part1_q1_min_time.m                  # Q1: Minimum-time Bang-Bang control (b = 1 & b = 1.02)
-│   ├── part1_q2_sweep_method.m              # Q2: Unstable LTI TPBVP via Sweep Method
-│   ├── part1_q3_lqr.m                       # Q3: Time-varying (DRE) & time-invariant (ARE) LQR
-│   ├── train_optimal_control.m              # Q5–Q8: Train BVP (bvp4c), sensitivity & LTV LQR
-│   └── train_dp_q9.m                        # Q9: Vectorized Dynamic Programming vs. LQR
-└── report/
-    ├── main.tex                             # LaTeX source of the technical report
-    ├── report.pdf                           # Compiled technical report
-    └── figures/
-        ├── image.png                        # NTUA logo
-        ├── part1_simulation_b_1.png         # Q1: Response for b = 1.00
-        ├── part1_simulation_b_102.png       # Q1: Comparison for b = 1.02 (sliding mode)
-        ├── part1_optimal_trajectory.png     # Q2: Optimal trajectory & control input
-        ├── part1_riccati_matrix_elements.png # Q3: Riccati matrix & closed-loop response (ω = 2π)
-        ├── closed_loop_simulation.png       # Q3: Closed-loop response (ω = 0, T = ∞)
-        ├── optimal_trajectory.png           # Q5: Nominal optimal train trajectory
-        ├── lqr_gain.png                     # Q7: DRE solution & LQR feedback gains K(t)
-        ├── comparison.png                   # Q6 & Q8: Open-loop vs. closed-loop comparison
-        ├── comp_small.png                   # Q8 vs. Q9: Small disturbance [0.2, 0.1]
-        ├── comp_larg.png                    # Q8 vs. Q9: Larger disturbance [-0.5, 0.4]
-        └── policy_value_func.png            # Q9: Optimal policy map u*(x,0) & value function V0
