@@ -1,6 +1,6 @@
 # Optimal Control of an Electric Train
 
-[![MATLAB](https://img.shields.io/badge/MATLAB-R2023b%2B-0076A8?logo=mathworks&logoColor=white)](https://www.mathworks.com/)
+[![MATLAB](https://img.shields.io/badge/MATLAB-R2026b%2B-0076A8?logo=mathworks&logoColor=white)](https://www.mathworks.com/)
 [![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX%20%2F%20LuaLaTeX-008080?logo=latex&logoColor=white)](https://www.latex-project.org/)
 [![Course](https://img.shields.io/badge/NTUA%20ECE-Advanced%20Control%20Systems-1B365D)]()
 
