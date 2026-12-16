@@ -17,7 +17,6 @@ This project covers the theoretical design, numerical solution, simulation and c
 - [Repository Structure](#repository-structure)
 - [How to Run](#how-to-run)
 - [References](#references)
-- [Author](#author)
 
 ---
 
