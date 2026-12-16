@@ -4,7 +4,7 @@
 
 This repository features the assignment of the course **"Advanced Automatic Control Systems Techniques"**, taken during the 7th semester at the School of Electrical and Computer Engineering of the National Technical University of Athens (NTUA). It belongs to Flow S (Signals, Automatic Control and Robotics).
 
-This project covers the theoretical design, numerical solution, simulation and comparative evaluation of **open - loop and closed - loop optimal control** techniques for a nonlinear model of an electric train with regenerative braking capability and input saturation constraints.
+This project covers the theoretical design, numerical solution, simulation and comparative evaluation of open - loop and closed - loop optimal control techniques for a nonlinear model of an electric train with regenerative braking capability and input saturation constraints.
 
 ---
 
@@ -22,9 +22,9 @@ This project covers the theoretical design, numerical solution, simulation and c
 
 This repository contains the complete theoretical analysis, **MATLAB** simulation scripts, and **LaTeX** technical report for both the mandatory and optional parts of the assignment:
 
-1. **Part I (Questions 1–3 — Optional):** Introductory optimal control problems covering minimum-time control (*Bang–Bang*), finite-horizon quadratic control of an unstable system, and time-varying/time-invariant LQR design.
-2. **Part II (Questions 4–8 — Mandatory):** Minimum-energy control of a nonlinear electric train via Pontryagin's Minimum Principle (TPBVP), open-loop sensitivity analysis, linearization along the optimal trajectory, and local LTV LQR feedback controller design (*Feedforward + Feedback*).
-3. **Question 9 (Optional):** Vectorized discrete **Dynamic Programming (DP)** implementation and comparative evaluation against the `BVP + LTV LQR` architecture under small and larger initial disturbances.
+1. **Part I (Questions 1 - 3 -> Optional):** Introductory optimal control problems covering minimum-time control (Bang - Bang Control), finite horizon quadratic control of an unstable system as well as LTI and LTV LQR design.
+2. **Part II (Questions 4 - 8 -> Mandatory):** Minimum energy control of a nonlinear electric train, utilizing Pontryagin's Minimum Principle, TPBVP, open loop sensitivity analysis, linearization along the optimal trajectory and local LTV LQR feedback controller design for both feedforward and feedback approaches.
+3. **Part II (Question 9 -> Optional):** Vectorized discrete **Dynamic Programming (DP)** implementation and comparative evaluation against the `BVP + LTV LQR` architecture under small and larger initial disturbances.
 
 ---
 
