@@ -27,41 +27,41 @@ This repository contains the complete theoretical analysis, **MATLAB** simulatio
 
 ---
 
-## Part I: Preparation (Questions 1–3)
+## Part I: Preparation (Questions 1 to 3)
 
-### 1. Minimum-Time Control Problem (Double Integrator)
+### Question 1: Minimum Time Control Problem (Double Integrator)
 * **System:** $\dot{x}_1 = x_2,\; \dot{x}_2 = b u$ with $b = 1$, $\vert{}u(t)\vert{} \le 1$, $x(0) = [-1,\, 0]^T$, and $x(T) = [0,\, 0]^T$.
-* **Open-loop control:** *Bang–Bang* control with a single switching instant at $t_s = 1\,\text{s}$ and minimum time $T^* = 2\,\text{s}$ ($u^* = +1$ for $t \in [0, 1)$, $u^* = -1$ for $t \in (1, 2]$).
-* **Closed-loop control:** State-feedback law $u = \gamma(x)$ defined by the switching curve $s(x) = x_1 + \frac{1}{2}x_2\vert{}x_2\vert{} = 0$ in the phase plane.
-* **Robustness for $b = 1.02$:** The open-loop controller exhibits a permanent position error of $x_1(2) = +0.02$, whereas in the closed-loop system the switching curve turns into an attractive sliding surface (*sliding mode / chattering*), driving the final error to zero.
+* **Open-loop control:** Bang - Bang control with a single switching instant at $t_s = 1\,\text{s}$ and minimum time $T^* = 2\,\text{s}$ ($u^* = +1$ for $t \in [0, 1)$, $u^* = -1$ for $t \in (1, 2]$).
+* **Closed-loop control:** State feedback law $u = \gamma(x)$ defined by the switching curve $s(x) = x_1 + \frac{1}{2}x_2\vert{}x_2\vert{} = 0$ in the phase plane.
+* **Robustness for $b = 1.02$:** The open - loop controller exhibits a permanent position error of $x_1(2) = +0.02$, whereas in the closed - loop system the switching curve turns into an attractive sliding surface (sliding mode / chattering), driving the final error to zero.
 
-### 2. Finite-Horizon Quadratic Optimal Control
+### Question 2: Finite Horizon Quadratic Optimal Control
 * **System:** Unstable LTI system $\dot{x} = \begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix} x + \begin{bmatrix} 4 \\ 5 \end{bmatrix} u$, $x(0) = [0, -1]^T$, $T = 10$, minimizing $J = 5(x_1(10) - 10)^2 + 8x_2^2(10) + \int_0^{10} u^2\,dt$.
-* **Numerical solution:** Due to the strongly unstable eigenvalue $\mu_1 \approx 3.5616$ ($e^{\mu_1 T} \approx 3 \times 10^{15}$), the TPBVP is solved in a numerically stable manner using the **Sweep Method** ($\lambda(t) = P(t)x(t) + s(t)$), integrating the equations for $P(t), s(t)$ backward in time and the stabilized state dynamics forward in time.
+* **Numerical solution:** Due to the strongly unstable eigenvalue $\mu_1 \approx 3.5616$ ($e^{\mu_1 T} \approx 3 \times 10^{15}$), the TPBVP is solved in a numerically stable manner using the Sweep Method ($\lambda(t) = P(t)x(t) + s(t)$), integrating the equations for $P(t), s(t)$ backward in time and the stabilized state dynamics forward in time.
 
-### 3. Time-Varying and Time-Invariant LQR
+### Question 3: LTV and LTI LQR
 * **System:** $\dot{x} = \begin{bmatrix} 0 & \cos\omega t \\ \sin\omega t & 0 \end{bmatrix} x + \begin{bmatrix} 0 \\ 1 \end{bmatrix} u$ with $Q_f = 100 I_2$, $Q = I_2$, and $R = 1$.
-* **Case $\omega = 2\pi,\; T = 100$ (LTV LQR):** Backward integration of the Differential Riccati Equation (DRE). Away from $t = 100$, the matrix $P(t)$ converges to a periodic solution with period $1\,\text{s}$.
+* **Case $\omega = 2\pi,\; T = 100$ (LTV LQR):** Backward integration of the Differential Riccati Equation. Away from $t = 100$, the matrix $P(t)$ converges to a periodic solution with period $1\,\text{s}$.
 * **Case $\omega = 0,\; T = \infty$ (LTI LQR):** Analytical solution of the Algebraic Riccati Equation (ARE), yielding $P = \begin{bmatrix} \sqrt{3} & 1 \\ 1 & \sqrt{3} \end{bmatrix}$ and the constant feedback law $u^*(t) = -x_1(t) - \sqrt{3}\,x_2(t)$ (damping ratio $\zeta \approx 0.866$).
 
 ---
 
-## Part II: Optimal Control of an Electric Train (Questions 4–9)
+## Part II: Optimal Control of an Electric Train (Questions 4 to 9)
 
-### Mathematical Model & Minimum-Energy Cost Functional
+### Mathematical Model and Minimum Energy Cost Functional
 The electric train is driven by a separately excited DC motor with constant field excitation and controllable armature current $u(t) = I_a(t) \in [-2,\, 2]$, subject to linear viscous friction and quadratic aerodynamic drag:
 
 $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -k_1 x_2 - k_2 x_2^2 + k_3 u$$
 
-where $x_1$ is position and $x_2$ is speed, with parameters $k_1 = 0.5$, $k_2 = 0.1$, $k_3 = 1$, $k_4 = 10$, $R = 0.3$, $c_1 = c_2 = 1000$, $x_{1f} = 10$, and $T = 10$. The cost functional minimizes total electrical energy consumption (accounting for energy recovery via **regenerative braking** when $x_2 > 0,\, u < 0$) along with terminal penalties for stopping at the target position:
+where $x_1$ is position and $x_2$ is speed, with parameters $k_1 = 0.5$, $k_2 = 0.1$, $k_3 = 1$, $k_4 = 10$, $R = 0.3$, $c_1 = c_2 = 1000$, $x_{1f} = 10$, and $T = 10$. The cost functional minimizes total electrical energy consumption (accounting for energy recovery through regenerative braking when $x_2 > 0,\, u < 0$) along with terminal penalties for stopping at the target position:
 
 $$J = c_1\bigl(x_1(T) - x_{1f}\bigr)^2 + c_2 x_2^2(T) + \int_0^T \bigl(k_4 x_2 u + R u^2\bigr)\,dt$$
 
 ### Implementation Methodology
-* **Questions 4 & 5 (Open-Loop / TPBVP):** Application of Pontryagin's Minimum Principle yielding the saturated optimal control $u^* = \operatorname{sat}_{[-2, 2]}\!\left(-\frac{k_4 x_2 + k_3 \lambda_2}{2R}\right)$. The resulting 4th-order nonlinear TPBVP is solved in MATLAB using `bvp4c` with a **continuation method** (gradually increasing $c_1, c_2$ with a smooth `tanh` saturation approximation before solving the exact hard-saturation problem).
-* **Question 6 (Open-Loop Sensitivity):** Forward simulation of the nonlinear train applying only the precomputed open-loop input $u^*(t)$ under perturbed initial conditions $x(0) = [0.2,\, 0.1]^T$.
-* **Questions 7 & 8 (Trajectory Linearization & LTV LQR):** Linearization around the nominal optimal trajectory $(x^*(t), u^*(t))$ with Jacobians $A(t) = \begin{bmatrix} 0 & 1 \\ 0 & -k_1 - 2k_2 x_2^*(t) \end{bmatrix}$ and $B = \begin{bmatrix} 0 \\ k_3 \end{bmatrix}$. Design of the corrective feedback controller $v^*(y, t) = -K(t)y(t)$ minimizing $J_2 = 20y_1^2(T) + 20y_2^2(T) + \int_0^T (2y_1^2 + 2y_2^2 + v^2)\,dt$ via the DRE, and application of the combined control law $u_{\text{cl}}(t) = \operatorname{sat}_{[-2,2]}\bigl(u^*(t) - K(t)(x(t) - x^*(t))\bigr)$.
-* **Question 9 (Dynamic Programming):** Discretization of time ($N_t = 100,\; \Delta t = 0.1\,\text{s}$), state space ($181 \times 81$ grid), and control input ($81$ levels in $[-2, 2]$) using RK2 dynamics and a fully vectorized backward Bellman recursion (runtime: **$0.35\,\text{s}$**), producing a global feedback policy $u_k^*(x_1, x_2)$ and value function $V_0(x_1, x_2)$.
+* **Questions 4 & 5 (Open Loop and TPBVP):** Application of Pontryagin's Minimum Principle yielding the saturated optimal control $u^* = \operatorname{sat}_{[-2, 2]}\!\left(-\frac{k_4 x_2 + k_3 \lambda_2}{2R}\right)$. The resulting 4th order non linear TPBVP is solved in MATLAB using `bvp4c` with a continuation method, gradually increasing $c_1, c_2$ with a smooth `tanh` saturation approximation before solving the exact hard saturation problem.
+* **Question 6 (Open Loop Sensitivity):** Forward simulation of the nonlinear train applying only the precomputed open-loop input $u^*(t)$ under perturbed initial conditions $x(0) = [0.2,\, 0.1]^T$.
+* **Questions 7 & 8 (Trajectory Linearization and LTV LQR):** Linearization around the nominal optimal trajectory $(x^*(t), u^*(t))$ with Jacobians $A(t) = \begin{bmatrix} 0 & 1 \\ 0 & -k_1 - 2k_2 x_2^*(t) \end{bmatrix}$ and $B = \begin{bmatrix} 0 \\ k_3 \end{bmatrix}$. Design of the corrective feedback controller $v^*(y, t) = -K(t)y(t)$ minimizing $J_2 = 20y_1^2(T) + 20y_2^2(T) + \int_0^T (2y_1^2 + 2y_2^2 + v^2)\,dt$ via the DRE, and application of the combined control law $u_{\text{cl}}(t) = \operatorname{sat}_{[-2,2]}\bigl(u^*(t) - K(t)(x(t) - x^*(t))\bigr)$.
+* **Question 9 (Dynamic Programming):** Discretization of time ($N_t = 100,\; \Delta t = 0.1\,\text{s}$), state space ($181 \times 81$ grid), and control input ($81$ levels in $[-2, 2]$) using RK2 dynamics and a fully vectorized backward Bellman recursion (runtime: $0.35\,\text{s}$), producing a global feedback policy $u_k^*(x_1, x_2)$ and value function $V_0(x_1, x_2)$.
 
 ---
 
