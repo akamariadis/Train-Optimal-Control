@@ -41,7 +41,7 @@ This repository contains the complete theoretical analysis, **MATLAB** simulatio
 
 ### Question 3: LTV and LTI LQR
 * **System:** $\dot{x} = \begin{bmatrix} 0 & \cos\omega t \\ \sin\omega t & 0 \end{bmatrix} x + \begin{bmatrix} 0 \\ 1 \end{bmatrix} u$ with $Q_f = 100 I_2$, $Q = I_2$, and $R = 1$.
-* **Case $\omega = 2\pi,\; T = 100$ (LTV LQR):** Backward integration of the Differential Riccati Equation. Away from $t = 100$, the matrix $P(t)$ converges to a periodic solution with period $1\,\text{s}$.
+* **Case $\omega = 2\pi,\; T = 100$ (LTV LQR):** Backward integration of the Differential Riccati Equation (DRE). Away from $t = 100$, the matrix $P(t)$ converges to a periodic solution with period $1\,\text{s}$.
 * **Case $\omega = 0,\; T = \infty$ (LTI LQR):** Analytical solution of the Algebraic Riccati Equation (ARE), yielding $P = \begin{bmatrix} \sqrt{3} & 1 \\ 1 & \sqrt{3} \end{bmatrix}$ and the constant feedback law $u^*(t) = -x_1(t) - \sqrt{3}\,x_2(t)$ (damping ratio $\zeta \approx 0.866$).
 
 ---
