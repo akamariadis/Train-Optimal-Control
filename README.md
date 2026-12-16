@@ -9,15 +9,15 @@ This project covers the theoretical design, numerical solution, simulation and c
 ## Overview
 
 ### Part I: Introductory Optimal Control (Questions 1 to 3)
-- **Minimum-Time Control:** Open-loop Bang–Bang control and closed-loop switching curve for a double integrator, including robustness testing under parameter mismatch (`b = 1.02`).
-- **Finite-Horizon Quadratic Control:** Solving a TPBVP for an unstable linear system using the numerically stable Sweep Method.
-- **LQR Design:** Solving both a time-varying finite-horizon problem (Differential Riccati Equation) and a time-invariant infinite-horizon problem (Algebraic Riccati Equation).
+- **Minimum-Time Control:** Open loop Bang Bang control and closed loop switching curve for a double integrator, including robustness testing under parameter mismatch (`b = 1.02`).
+- **Finite Horizon Quadratic Control:** Solving a TPBVP for an unstable linear system using the numerically stable Sweep Method.
+- **LQR Design:** Solving both a time varying finite horizon problem (Differential Riccati Equation) and a time invariant infinite horizon problem (Algebraic Riccati Equation).
 
-### Part II: Electric Train Minimum-Energy Control (Questions 4–9)
-- **Open-Loop Optimal Control (Q4–Q5):** Applying Pontryagin's Minimum Principle with armature current limits (`[-2, 2]`) and solving the resulting nonlinear TPBVP in MATLAB via `bvp4c` with continuation.
-- **Disturbance Sensitivity (Q6):** Evaluating open-loop tracking degradation under perturbed initial conditions.
-- **Trajectory Linearization & LTV LQR (Q7–Q8):** Linearizing around the nominal trajectory and adding a time-varying LQR feedback controller (`Feedforward + Feedback`).
-- **Dynamic Programming (Q9):** Vectorized discrete Bellman recursion (`0.35 s` runtime) producing a global feedback policy, compared directly against the `BVP + LQR` controller.
+### Part II: Electric Train Minimum-Energy Control (Questions 4 to 9)
+- **Open Loop Optimal Control (Questions 4 to 5):** Applying Pontryagin's Minimum Principle with armature current limits (`[-2, 2]`) and solving the resulting nonlinear TPBVP in MATLAB via `bvp4c` with continuation.
+- **Disturbance Sensitivity (Question 6):** Evaluating open loop tracking degradation under perturbed initial conditions.
+- **Trajectory Linearization & LTV LQR (Questions 7 to 8):** Linearizing around the nominal trajectory and adding a time varying LQR feedback controller, for both feedforward and feedback approaches.
+- **Dynamic Programming (Question 9):** Vectorized discrete Bellman recursion (`0.35 s` runtime) producing a global feedback policy, compared directly against the BVP and LQR controller.
 
 ## Key Results
 
@@ -30,6 +30,6 @@ For an initial disturbance of `x(0) = [0.2, 0.1]`:
 | Closed-Loop LQR (Q8) | 9.9928 | 0.0023 | 61.79 | 61.85 |
 | Dynamic Programming (Q9) | 9.9893 | 0.0091 | 62.26 | 62.46 |
 
-- **Nominal profile:** Maximum-current acceleration, steady cruising, and regenerative braking at the end of the trip.
-- **Open-loop vs. LQR:** Open-loop control accumulates a permanent position error (`+0.34`) and nearly triples the cost, while LQR eliminates the error and recovers the exact nominal terminal state.
+- **Nominal profile:** Maximum current acceleration, steady cruising and regenerative braking at the end of the trip.
+- **Open-loop vs. LQR:** Open loop control accumulates a permanent position error (`+0.34`) and nearly triples the cost, while LQR eliminates the error and recovers the exact nominal terminal state.
 - **LQR vs. DP:** Dynamic Programming stays within `0.6–1.2%` of the continuous solution while avoiding the speed overshoot caused by local LQR tracking under larger initial disturbances (`[-0.5, 0.4]`).
