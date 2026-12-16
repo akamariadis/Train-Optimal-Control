@@ -11,12 +11,10 @@ This project covers the theoretical design, numerical solution, simulation and c
 ## Table of Contents
 
 - [Project Overview](#project-overview)
-- [Part I: Preparation (Questions 1–3)](#part-i-preparation-questions-13)
-- [Part II: Optimal Control of an Electric Train (Questions 4–9)](#part-ii-optimal-control-of-an-electric-train-questions-49)
+- [Part I: Preparation (Questions 1 to 3)](#part-i-preparation-questions-13)
+- [Part II: Optimal Control of an Electric Train (Questions 4 to 9)](#part-ii-optimal-control-of-an-electric-train-questions-49)
 - [Key Results](#key-results)
 - [Repository Structure](#repository-structure)
-- [How to Run](#how-to-run)
-- [References](#references)
 
 ---
 
