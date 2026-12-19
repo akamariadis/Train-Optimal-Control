@@ -25,9 +25,9 @@ For an initial disturbance of `x(0) = [0.2, 0.1]`:
 
 | Method | Final Position `x1(T)` | Final Speed `x2(T)` | Energy `E` | Total Cost `J` |
 | :--- | :---: | :---: | :---: | :---: |
-| Nominal (Q5) | 9.9928 | 0.0023 | 64.80 | 64.86 |
-| Open-Loop (Q6) | 10.3403 | 0.0024 | 66.45 | 182.29 |
-| Closed-Loop LQR (Q8) | 9.9928 | 0.0023 | 61.79 | 61.85 |
+| Nominal (Q5) | 9.9928 | 0.0023 | 64.8014 | 64.86 |
+| Open-Loop (Q6) | 10.3403 | 0.0024 | 66.4465 | 182.29 |
+| Closed-Loop LQR (Q8) | 9.9928 | 0.0023 | 61.7904 | 61.85 |
 | Dynamic Programming (Q9) | 9.9893 | 0.0091 | 62.26 | 62.46 |
 
 - **Nominal profile:** Maximum current acceleration, steady cruising and regenerative braking at the end of the trip.
