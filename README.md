@@ -28,7 +28,7 @@ For an initial disturbance of `x(0) = [0.2, 0.1]`:
 | Nominal (Q5) | 9.9928 | 0.0023 | 64.8014 | 64.8580 |
 | Open-Loop (Q6) | 10.3403 | 0.0024 | 66.4465 | 182.2899 |
 | Closed-Loop LQR (Q8) | 9.9928 | 0.0023 | 61.7904 | 61.8470 |
-| Dynamic Programming (Q9) | 9.9893 | 0.0091 | 62.26 | 62.46 |
+| Dynamic Programming (Q9) | 9.9893 | 0.0091 | 62.2596 | 62.4572 |
 
 - **Nominal profile:** Maximum current acceleration, steady cruising and regenerative braking at the end of the trip.
 - **Open-loop vs. LQR:** Open loop control accumulates a permanent position error (`+0.34`) and nearly triples the cost, while LQR eliminates the error and recovers the exact nominal terminal state.
